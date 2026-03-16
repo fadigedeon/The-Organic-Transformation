@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovation Hub | Garden of Glitches</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=Inter:wght@300;400;600&display=swap');
+
+        :root {
+            --glitch-red: #ff4d4d;
+            --bloom-green: #00ff88;
+            --hub-purple: #8800ff;
+        }
+
+        * { scroll-behavior: smooth; }
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+
+        /* Floating Animation for the Logo */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(136, 0, 255, 0.2)); }
+            50% { filter: drop-shadow(0 0 30px rgba(136, 0, 255, 0.5)); }
+        }
+
+        .organic-core {
+            animation: float 6s ease-in-out infinite, pulse-glow 4s ease-in-out infinite;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Glitch Effect for the Image */
+        .glitch-active {
+            animation: glitch-skew 0.2s infinite;
+        }
+        @keyframes glitch-skew {
+            0% { transform: skew(0deg); filter: hue-rotate(0deg); }
+            20% { transform: skew(10deg); filter: hue-rotate(90deg); }
+            40% { transform: skew(-10deg); filter: contrast(200%); }
+            60% { transform: skew(5deg); }
+            100% { transform: skew(0deg); }
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at 50% -20%, rgba(136, 0, 255, 0.15) 0%, transparent 60%);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+        }
+
+        .tech-card {
+            @apply p-6 border border-white/5 bg-white/2 rounded-2xl hover:border-purple-500/30 transition-all duration-500;
+        }
+
+        .sim-container {
+            border: 1px solid rgba(136, 0, 255, 0.2);
+            background: rgba(136, 0, 255, 0.01);
+            border-radius: 40px;
+        }
+
+        .sim-btn {
+            @apply px-6 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest border transition-all;
+        }
+        .sim-btn-active {
+            @apply bg-white text-black border-white shadow-[0_0_20px_rgba(255,255,255,0.3)];
+        }
+        .sim-btn-inactive {
+            @apply bg-transparent text-gray-500 border-white/10 hover:border-white/30;
+        }
+
+        .workshop-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr 300px;
+            gap: 20px;
+            height: 700px;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="fixed top-0 left-0 right-0 p-6 z-50 flex justify-between items-center backdrop-blur-md bg-black/40 border-b border-white/5">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-red-500 to-purple-600 flex items-center justify-center font-black text-black italic">G</div>
+            <span class="text-[10px] font-black uppercase tracking-tighter">Garden of Glitches</span>
+        </div>
+        <div class="flex gap-8 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+            <a href="#concept" class="hover:text-white transition-colors">The Process</a>
+            <a href="#tech" class="hover:text-white transition-colors">Architecture</a>
+            <a href="#workshop" class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-lg transition-all">Launch Workshop</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-gradient min-h-[90vh] flex flex-col items-center justify-center px-6 text-center">
+        <div class="max-w-4xl">
+            <h1 class="text-7xl md:text-9xl font-bold mb-6 tracking-tighter leading-[0.9]">BLOOM FROM<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-purple-500 to-green-500">CHAOS</span></h1>
+            <p class="text-lg text-gray-400 mb-10 leading-relaxed max-w-xl mx-auto font-light">
+                A collaborative laboratory for Skillshare innovators. Turn high-stakes failures into high-fidelity features through AI-driven refactoring.
+            </p>
+            <div class="flex gap-4 justify-center">
+                <a href="#concept" class="bg-white text-black px-10 py-5 rounded-full font-bold hover:scale-105 transition-all">Explore the Organic Core</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE CONCEPT SECTION -->
+    <section id="concept" class="py-32 px-6 bg-[#080808] relative overflow-hidden">
+        <!-- Background Glow -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-600/10 blur-[120px] rounded-full"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl font-bold mb-4">The Organic Transformation</h2>
+                <p class="text-gray-500 max-w-xl mx-auto text-sm">Toggle the states below to see how the Hub's visual engine evolves your ideas.</p>
+            </div>
+
+            <div class="sim-container p-8 lg:p-16 mb-32 backdrop-blur-sm border-white/10">
+                <div class="grid lg:grid-cols-2 gap-20 items-center">
+                    
+                    <!-- Visual Core: The Logo -->
+                    <div class="relative flex items-center justify-center">
+                        <div id="sim-visual-wrapper" class="relative group">
+                            <!-- Background Aura -->
+                            <div id="aura" class="absolute inset-0 bg-white/5 rounded-full blur-3xl scale-150 transition-all duration-1000"></div>
+                            
+                            <!-- The Embedded Image Asset -->
+                            <img id="organic-logo" 
+                                 src="https://i.ibb.co/XfXkYvL/garden-logo.png" 
+                                 alt="Organic Core" 
+                                 class="organic-core w-64 h-64 md:w-80 md:h-80 object-contain relative z-10 drop-shadow-[0_0_20px_rgba(136,0,255,0.3)]">
+                            
+                            <!-- Status Label -->
+                            <div class="absolute -bottom-10 left-1/2 -translate-x-1/2 text-[9px] font-mono tracking-[0.3em] text-gray-600 uppercase" id="status-tag">System: Idle</div>
+                        </div>
+                    </div>
+
+                    <!-- Simulator Controls -->
+                    <div class="space-y-10">
+                        <div class="flex flex-wrap gap-3">
+                            <button id="btn-glitch" onclick="runSim('glitch')" class="sim-btn sim-btn-inactive">Stage 01: Glitch</button>
+                            <button id="btn-roast" onclick="runSim('roast')" class="sim-btn sim-btn-inactive">Stage 02: Roast</button>
+                            <button id="btn-bloom" onclick="runSim('bloom')" class="sim-btn sim-btn-inactive">Stage 03: Bloom</button>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div id="phase-num" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-xs font-bold font-mono">00</div>
+                                <h3 id="sim-title" class="text-3xl font-bold tracking-tight">Initialize the Core</h3>
+                            </div>
+                            <p id="sim-desc" class="text-gray-400 leading-relaxed italic text-lg">
+                                The "Garden of Glitches" is a living digital organism. Select a stage to trigger the transformation pipeline.
+                            </p>
+                            
+                            <!-- AI Feedback Bubble -->
+                            <div id="roast-bubble" class="opacity-0 translate-y-4 transition-all duration-700 p-6 bg-gradient-to-r from-red-500/10 to-transparent border-l-4 border-red-500 rounded-r-2xl">
+                                <p class="text-[10px] font-black text-red-500 uppercase tracking-widest mb-2">Candid AI Feedback:</p>
+                                <p id="roast-bubble-text" class="text-sm text-gray-200 italic font-medium leading-relaxed">"Analysis in progress..."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TECH STACK INFO -->
+            <div id="tech" class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="tech-card">
+                    <span class="text-[9px] font-black text-purple-500 uppercase block mb-1">Intake</span>
+                    <h4 class="font-bold mb-2">Typeform</h4>
+                    <p class="text-[11px] text-gray-500">Structured data collection via headless webhooks into our central processing queue.</p>
+                </div>
+                <div class="tech-card border-purple-500/20">
+                    <span class="text-[9px] font-black text-purple-500 uppercase block mb-1">Intelligence</span>
+                    <h4 class="font-bold mb-2">Gemini 2.5 API</h4>
+                    <p class="text-[11px] text-gray-500">Multimodal reasoning engine performing sentiment analysis and creative refactoring logic.</p>
+                </div>
+                <div class="tech-card">
+                    <span class="text-[9px] font-black text-purple-500 uppercase block mb-1">Visualization</span>
+                    <h4 class="font-bold mb-2">Miro / DALL-E</h4>
+                    <p class="text-[11px] text-gray-500">Automated canvas generation translating AI refactors into tangible visual prototypes.</p>
+                </div>
+                <div class="tech-card border-red-500/20">
+                    <span class="text-[9px] font-black text-purple-500 uppercase block mb-1">Automation</span>
+                    <h4 class="font-bold mb-2">Zapier Flow</h4>
+                    <p class="text-[11px] text-gray-500">The "nervous system" connecting disconnected services into a single fluid workshop journey.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE WORKSHOP (DASHBOARD) -->
+    <section id="workshop" class="py-24 px-6 bg-black border-t border-white/5">
+        <div class="max-w-[1400px] mx-auto">
+            <header class="flex justify-between items-center mb-12">
+                <div>
+                    <h2 class="text-3xl font-bold uppercase tracking-tighter italic">Live Dashboard</h2>
+                    <p class="text-xs text-purple-500 font-mono mt-1">SESS_ID: 99x_GARDEN_ALPHA</p>
+                </div>
+                <div class="flex gap-4">
+                    <button onclick="addSubmission()" class="bg-red-600/20 text-red-500 border border-red-600/40 px-6 py-3 rounded-xl text-[10px] font-bold uppercase hover:bg-red-600 hover:text-white transition-all">Simulate Participant Glitch</button>
+                </div>
+            </header>
+
+            <div class="workshop-grid">
+                <!-- INBOX -->
+                <aside class="glass-card flex flex-col overflow-hidden">
+                    <div class="p-4 border-b border-white/5 bg-white/5 text-[10px] font-black uppercase tracking-widest flex justify-between">
+                        <span>Incoming Seeds</span>
+                        <span id="glitch-count" class="text-red-500">0</span>
+                    </div>
+                    <div id="glitch-inbox" class="flex-grow p-4 space-y-3 overflow-y-auto">
+                        <div class="h-full flex items-center justify-center text-[9px] text-gray-600 uppercase tracking-widest text-center">No active transmissions</div>
+                    </div>
+                </aside>
+
+                <!-- MAIN STAGE -->
+                <main class="glass-card relative flex items-center justify-center overflow-hidden">
+                    <div id="stage-content" class="text-center p-10">
+                        <div class="mb-6 opacity-20">
+                            <svg class="w-20 h-20 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="1" d="M12 4v16m8-8H4"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-500">Select a Seed to Begin Refactoring</h3>
+                    </div>
+
+                    <!-- AI Roast Tray -->
+                    <div id="ai-tray" class="absolute bottom-0 inset-x-0 bg-black/90 p-6 border-t border-red-500/30 translate-y-full transition-transform duration-500 flex items-center gap-6">
+                        <div class="w-10 h-10 bg-red-600 rounded flex items-center justify-center font-bold text-black">AI</div>
+                        <div class="flex-grow">
+                            <p id="roast-text" class="text-sm italic text-gray-300">"Analysis pending..."</p>
+                        </div>
+                        <button onclick="bloomStage()" class="bg-green-600 text-white px-6 py-3 rounded-lg text-[10px] font-black uppercase">Trigger Bloom</button>
+                    </div>
+                </main>
+
+                <!-- SYSTEM LOG -->
+                <aside class="glass-card flex flex-col overflow-hidden bg-black">
+                    <div class="p-4 border-b border-white/5 text-[10px] font-black uppercase tracking-widest text-gray-500">System Logs</div>
+                    <div id="log-list" class="p-4 space-y-2 font-mono text-[9px] text-gray-600 overflow-y-auto flex-grow">
+                        <div>[00:00:01] Dashboard online</div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // SIMULATOR LOGIC
+        const simData = {
+            glitch: {
+                phase: "01",
+                title: "The Glitch Injection",
+                desc: "We feed raw failure data into the system. The core destabilizes, exposing the structural weaknesses of the project.",
+                aura: "bg-red-500/20 scale-125",
+                status: "System: Critical / Unstable",
+                glitchClass: "glitch-active",
+                filter: "grayscale(1) contrast(150%) brightness(0.8) hue-rotate(-20deg)",
+                roast: ""
+            },
+            roast: {
+                phase: "02",
+                title: "Candid AI Heat",
+                desc: "Gemini 2.5 performs a 'Roast'. It isn't just humor; it's a high-precision diagnostic tool for removing ego from innovation.",
+                aura: "bg-orange-500/30 scale-150",
+                status: "Process: Active Burn",
+                glitchClass: "",
+                filter: "sepia(1) saturate(2) brightness(1.2)",
+                roast: "This user flow is so convoluted it makes a Rubik's cube look like a straight line. Why do I need to verify my email just to see the price?"
+            },
+            bloom: {
+                phase: "03",
+                title: "The Feature Bloom",
+                desc: "The refined insights are passed through the DALL-E/Miro pipeline. The glitch is reborn as a polished, valid feature.",
+                aura: "bg-green-500/30 scale-[2.5] blur-[150px]",
+                status: "Output: Innovation Ready",
+                glitchClass: "",
+                filter: "drop-shadow(0 0 40px #00ff88) brightness(1.1) saturate(1.2)",
+                roast: ""
+            }
+        };
+
+        function runSim(state) {
+            const data = simData[state];
+            const logo = document.getElementById('organic-logo');
+            const aura = document.getElementById('aura');
+            const title = document.getElementById('sim-title');
+            const desc = document.getElementById('sim-desc');
+            const pNum = document.getElementById('phase-num');
+            const sTag = document.getElementById('status-tag');
+            const bubble = document.getElementById('roast-bubble');
+            const bText = document.getElementById('roast-bubble-text');
+
+            // Visuals
+            logo.style.filter = data.filter;
+            logo.className = `organic-core w-64 h-64 md:w-80 md:h-80 object-contain relative z-10 ${data.glitchClass}`;
+            aura.className = `absolute inset-0 rounded-full blur-3xl transition-all duration-1000 ${data.aura}`;
+            
+            // Text
+            pNum.innerText = data.phase;
+            title.innerText = data.title;
+            desc.innerText = data.desc;
+            sTag.innerText = data.status;
+
+            // Buttons
+            ['glitch', 'roast', 'bloom'].forEach(s => {
+                document.getElementById(`btn-${s}`).className = `sim-btn ${s === state ? 'sim-btn-active' : 'sim-btn-inactive'}`;
+            });
+
+            // Roast
+            if(data.roast) {
+                bText.innerText = data.roast;
+                bubble.classList.remove('opacity-0', 'translate-y-4');
+            } else {
+                bubble.classList.add('opacity-0', 'translate-y-4');
+            }
+        }
+
+        // WORKSHOP MINI-LOGIC
+        function addSubmission() {
+            const inbox = document.getElementById('glitch-inbox');
+            const count = document.getElementById('glitch-count');
+            if(count.innerText === "0") inbox.innerHTML = "";
+            
+            const div = document.createElement('div');
+            div.className = "p-4 bg-white/5 border border-white/5 rounded-xl cursor-pointer hover:border-red-500/50 transition-all";
+            div.innerHTML = `<p class='text-[10px] font-bold'>FAIL_ID: ${Math.random().toString(36).substr(2, 5).toUpperCase()}</p><p class='text-[9px] text-gray-500 mt-1'>Participant Upload Ready</p>`;
+            div.onclick = () => {
+                document.getElementById('stage-content').innerHTML = `
+                    <img src="https://i.ibb.co/XfXkYvL/garden-logo.png" class="w-32 mx-auto glitch-active grayscale opacity-50 mb-4">
+                    <h3 class='text-2xl font-bold text-red-500'>SEED_LOADED</h3>
+                `;
+                document.getElementById('ai-tray').classList.remove('translate-y-full');
+                document.getElementById('roast-text').innerText = "Analyzing structural incompetence... stand by.";
+            };
+            inbox.prepend(div);
+            count.innerText = parseInt(count.innerText) + 1;
+            log("[INTAKE] Remote payload received via Typeform.");
+        }
+
+        function bloomStage() {
+            document.getElementById('ai-tray').classList.add('translate-y-full');
+            document.getElementById('stage-content').innerHTML = `
+                <img src="https://i.ibb.co/XfXkYvL/garden-logo.png" class="w-48 mx-auto drop-shadow-[0_0_50px_#00ff88] mb-4 transition-all duration-1000">
+                <h3 class='text-2xl font-bold text-green-500 tracking-widest'>BLOOM_COMPLETE</h3>
+                <p class='text-[10px] uppercase text-gray-500 mt-2'>Feature Exported to Miro</p>
+            `;
+            log("[BLOOM] Transformation logic complete. Exporting assets.");
+        }
+
+        function log(msg) {
+            const list = document.getElementById('log-list');
+            const div = document.createElement('div');
+            div.innerText = `[${new Date().toLocaleTimeString()}] ${msg}`;
+            list.prepend(div);
+        }
+    </script>
+</body>
+</html>
